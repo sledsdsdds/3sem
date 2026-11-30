@@ -1,13 +1,17 @@
 #include <windows.h>
 #include <iostream>
 #include <vector>
-#include <functional>
 #include "Person.h"
 #include "Lawyer.h"
 #include "Client.h"
 #include "Service.h"
 #include "LegalCase.h"
 #include "LawOffice.h"
+
+void PrintPersonInfo(const Person& person)
+{
+    std::cout << person.ToString() << "\n";
+}
 
 /**
  * @brief Точка входа в демонстрационную программу
@@ -29,19 +33,12 @@ int main()
     Client cl1("Петров", "Петр", "Петрович", "CL-1001", "+7 (916) 111-22-33");
     Client cl2("Сидорова", "Анна", "Владимировна", "CL-1002", "+7 (926) 444-55-66");
 
-    // Вектор ссылок на абстрактный базовый класс (объекты Person не создаются)
-    std::vector<std::reference_wrapper<const Person>> people = {
-        std::cref(law1),
-        std::cref(cl1),
-        std::cref(law2),
-        std::cref(cl2),
-        std::cref(law3)
-    };
-
-    for (const Person& person : people)
-    {
-        std::cout << person.ToString() << "\n";
-    }
+    // Полиморфизм через передачу наследников по ссылке на абстрактный базовый класс
+    PrintPersonInfo(law1);
+    PrintPersonInfo(cl1);
+    PrintPersonInfo(law2);
+    PrintPersonInfo(cl2);
+    PrintPersonInfo(law3);
     std::cout << "\n";
 
 
