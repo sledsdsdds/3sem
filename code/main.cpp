@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <iostream>
 #include <vector>
+#include <functional>
 #include "Person.h"
 #include "Lawyer.h"
 #include "Client.h"
@@ -28,13 +29,21 @@ int main()
     Client cl1("Петров", "Петр", "Петрович", "CL-1001", "+7 (916) 111-22-33");
     Client cl2("Сидорова", "Анна", "Владимировна", "CL-1002", "+7 (926) 444-55-66");
 
-    // Коллекция базового типа, заполненная объектами-наследниками
-    std::vector<Person*> people = { &law1, &cl1, &law2, &cl2, &law3 };
-    for (const auto* personPtr : people)
+    // Вектор ссылок на абстрактный базовый класс (объекты Person не создаются)
+    std::vector<std::reference_wrapper<const Person>> people = {
+        std::cref(law1),
+        std::cref(cl1),
+        std::cref(law2),
+        std::cref(cl2),
+        std::cref(law3)
+    };
+
+    for (const Person& person : people)
     {
-        std::cout << personPtr->ToString() << "\n";
+        std::cout << person.ToString() << "\n";
     }
     std::cout << "\n";
+
 
     LawOffice office("Адвокатская контора «Право и Закон»", "г. Москва, ул. Тверская, д. 10");
     office.AddService(&srv1);
