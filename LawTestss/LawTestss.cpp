@@ -33,20 +33,20 @@ namespace Tests
             Assert::IsFalse(c1.GetId().empty());
 
             Lawyer law("Иванов", "Иван", "Иванович", "ID-1", "Семейные");
-            Person* personPtr = &law;
+            Person& personRef = law;
 
-            Assert::AreEqual(std::string("Иванов"), personPtr->GetSurname());
-            Assert::AreEqual(std::string("Иван"), personPtr->GetName());
-            Assert::AreEqual(std::string("Иванович"), personPtr->GetPatronymic());
-            Assert::AreEqual(std::string("ID-1"), personPtr->GetId());
-            Assert::AreEqual(std::string("Иванов Иван Иванович"), personPtr->GetFullName());
+            Assert::AreEqual(std::string("Иванов"), personRef.GetSurname());
+            Assert::AreEqual(std::string("Иван"), personRef.GetName());
+            Assert::AreEqual(std::string("Иванович"), personRef.GetPatronymic());
+            Assert::AreEqual(std::string("ID-1"), personRef.GetId());
+            Assert::AreEqual(std::string("Иванов Иван Иванович"), personRef.GetFullName());
 
-            personPtr->SetSurname("Петров");
-            personPtr->SetName("Петр");
-            personPtr->SetId("NEW-ID");
-            Assert::AreEqual(std::string("Петров"), personPtr->GetSurname());
-            Assert::AreEqual(std::string("Петр"), personPtr->GetName());
-            Assert::AreEqual(std::string("NEW-ID"), personPtr->GetId());
+            personRef.SetSurname("Петров");
+            personRef.SetName("Петр");
+            personRef.SetId("NEW-ID");
+            Assert::AreEqual(std::string("Петров"), personRef.GetSurname());
+            Assert::AreEqual(std::string("Петр"), personRef.GetName());
+            Assert::AreEqual(std::string("NEW-ID"), personRef.GetId());
         }
 
         /**
@@ -63,9 +63,9 @@ namespace Tests
                 });
 
             Client c;
-            Person* personPtr = &c;
+            Person& personRef = c;
             Assert::ExpectException<std::invalid_argument>([&]() {
-                personPtr->SetId("");
+                personRef.SetId("");
                 });
         }
     };
@@ -86,8 +86,8 @@ namespace Tests
             law.SetAvailable(false);
             Assert::IsFalse(law.IsAvailable());
 
-            Person* person = &law;
-            Assert::IsTrue(person->ToString().find("Семейные") != std::string::npos);
+            Person& person = law;
+            Assert::IsTrue(person.ToString().find("Семейные") != std::string::npos);
             Assert::IsTrue(law.GetSummary().find("Иванов") != std::string::npos);
         }
 
@@ -125,8 +125,8 @@ namespace Tests
 
             Assert::AreEqual(std::string("+7-916-111-22-33"), cl.GetPhone());
 
-            Person* person = &cl;
-            Assert::IsTrue(person->ToString().find("+7-916-111-22-33") != std::string::npos);
+            Person& person = cl;
+            Assert::IsTrue(person.ToString().find("+7-916-111-22-33") != std::string::npos);
             Assert::IsTrue(cl.GetSummary().find("Петров") != std::string::npos);
         }
 
@@ -195,22 +195,22 @@ namespace Tests
             Service srv("Развод", "Консультация", "Гражданские", "Семейные", 3000.0);
 
             Assert::ExpectException<std::invalid_argument>([&]() {
-                LegalCase badZero(0, "Описание", &law, &cl, &srv);
+                LegalCase badZero(0, "Описание", law, cl, srv);
                 });
 
             Assert::ExpectException<std::invalid_argument>([&]() {
-                LegalCase badNegative(-3, "Описание", &law, &cl, &srv);
+                LegalCase badNegative(-3, "Описание", law, cl, srv);
                 });
 
-            LegalCase c1(101, "Расторжение брака", &law, &cl, &srv);
+            LegalCase c1(101, "Расторжение брака", law, cl, srv);
             Assert::AreEqual(101, c1.GetCaseNumber());
             Assert::AreEqual(std::string("Расторжение брака"), c1.GetDescription());
-            Assert::IsTrue(c1.GetLawyer() == &law);
-            Assert::IsTrue(c1.GetClient() == &cl);
-            Assert::IsTrue(c1.GetService() == &srv);
+            Assert::IsTrue(c1.GetLawyer() == law);
+            Assert::IsTrue(c1.GetClient() == cl);
+            Assert::IsTrue(c1.GetService() == srv);
 
             Assert::ExpectException<std::invalid_argument>([&]() {
-                LegalCase duplicate(101, "Дубликат номера", &law, &cl, &srv);
+                LegalCase duplicate(101, "Дубликат номера", law, cl, srv);
                 });
         }
 
@@ -224,7 +224,7 @@ namespace Tests
             Client cl("Петров", "П.", "П.", "C-1", "+7");
             Service srv("Развод", "Консультация", "Гражданские", "Семейные", 3000.0);
 
-            LegalCase c1(201, "Раздел имущества", &law, &cl, &srv);
+            LegalCase c1(201, "Раздел имущества", law, cl, srv);
             LegalCase copy(c1);
             Assert::IsTrue(c1 == copy);
 
@@ -256,14 +256,14 @@ namespace Tests
             Lawyer law("Иванов", "И.", "И.", "L1", "Жилищные");
             Client cl("Петров", "П.", "П.", "C1", "+7-900-111");
 
-            office.AddService(&srv);
-            office.AddLawyer(&law);
-            office.AddClient(&cl);
+            office.AddService(srv);
+            office.AddLawyer(law);
+            office.AddClient(cl);
 
             Assert::AreEqual(static_cast<size_t>(1), office.GetServiceCount());
             Assert::AreEqual(static_cast<size_t>(1), office.GetLawyerCount());
             Assert::AreEqual(static_cast<size_t>(1), office.GetClientCount());
-            Assert::IsTrue(office.FindServiceByName("Жилищный спор") == &srv);
+            Assert::IsTrue(office.FindServiceByName("Жилищный спор") == srv);
         }
 
         /**
@@ -275,7 +275,7 @@ namespace Tests
             Assert::IsTrue(office.GetServicesSummary().find("Список услуг пуст") != std::string::npos);
 
             Service srv("Раздел имущества в суде", "Ведение дела в суде", "Гражданские", "Семейные", 35000.0);
-            office.AddService(&srv);
+            office.AddService(srv);
 
             std::string summary = office.GetServicesSummary();
             Assert::IsTrue(summary.find("Всего услуг: 1") != std::string::npos);
@@ -294,10 +294,10 @@ namespace Tests
             Lawyer law("Иванов", "Иван", "Иванович", "L1", "Семейные");
             Client cl("Петров", "Петр", "Петрович", "C1", "+7-916-111");
 
-            office.AddService(&srv);
-            office.AddLawyer(&law);
-            office.AddClient(&cl);
-            office.OpenCase("Раздел квартиры", &law, &cl, &srv);
+            office.AddService(srv);
+            office.AddLawyer(law);
+            office.AddClient(cl);
+            office.OpenCase("Раздел квартиры", law, cl, srv);
 
             std::string info = office.GetClientsByServiceInfo("Раздел имущества в суде");
             Assert::IsTrue(info.find("Петров Петр Петрович") != std::string::npos);
@@ -316,12 +316,12 @@ namespace Tests
             Lawyer law2("Смирнова", "Елена", "Сергеевна", "L2", "Семейные");
             Client cl("Петров", "Петр", "Петрович", "C1", "+7-916-111");
 
-            office.AddService(&srv);
-            office.AddLawyer(&law1);
-            office.AddLawyer(&law2);
-            office.AddClient(&cl);
+            office.AddService(srv);
+            office.AddLawyer(law1);
+            office.AddLawyer(law2);
+            office.AddClient(cl);
 
-            office.OpenCase("Раздел квартиры", &law1, &cl, &srv);
+            office.OpenCase("Раздел квартиры", law1, cl, srv);
 
             std::string lawyersInfo = office.GetAvailableLawyersByServiceInfo("Раздел имущества в суде");
             Assert::IsTrue(lawyersInfo.find("Смирнова Елена Сергеевна") != std::string::npos);
@@ -339,15 +339,15 @@ namespace Tests
             Lawyer law("Кузнецов", "Павел", "Алексеевич", "L3", "Убийства");
             Client cl("Сидорова", "Анна", "Владимировна", "C2", "+7-926-444");
 
-            office.AddService(&srv);
-            office.AddLawyer(&law);
-            office.AddClient(&cl);
+            office.AddService(srv);
+            office.AddLawyer(law);
+            office.AddClient(cl);
 
-            LegalCase* createdCase = office.OpenCase("Защита обвиняемого в суде первой инстанции", &law, &cl, &srv);
-            Assert::IsTrue(createdCase->GetCaseNumber() > 0);
-            Assert::IsTrue(office.FindCaseByNumber(createdCase->GetCaseNumber()) == createdCase);
+            LegalCase createdCase = office.OpenCase("Защита обвиняемого в суде первой инстанции", law, cl, srv);
+            Assert::IsTrue(createdCase.GetCaseNumber() > 0);
+            Assert::IsTrue(office.FindCaseByNumber(createdCase.GetCaseNumber()) == createdCase);
 
-            std::string caseInfo = office.GetCaseDescriptionInfo(createdCase->GetCaseNumber());
+            std::string caseInfo = office.GetCaseDescriptionInfo(createdCase.GetCaseNumber());
             Assert::IsTrue(caseInfo.find("Защита обвиняемого в суде первой инстанции") != std::string::npos);
             Assert::IsTrue(caseInfo.find("Кузнецов Павел Алексеевич") != std::string::npos);
 

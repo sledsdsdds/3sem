@@ -43,20 +43,20 @@ int main()
 
 
     LawOffice office("Адвокатская контора «Право и Закон»", "г. Москва, ул. Тверская, д. 10");
-    office.AddService(&srv1);
-    office.AddService(&srv2);
-    office.AddService(&srv3);
-    office.AddService(&srv4);
+    office.AddService(srv1);
+    office.AddService(srv2);
+    office.AddService(srv3);
+    office.AddService(srv4);
 
-    office.AddLawyer(&law1);
-    office.AddLawyer(&law2);
-    office.AddLawyer(&law3);
+    office.AddLawyer(law1);
+    office.AddLawyer(law2);
+    office.AddLawyer(law3);
 
-    office.AddClient(&cl1);
-    office.AddClient(&cl2);
+    office.AddClient(cl1);
+    office.AddClient(cl2);
 
-    LegalCase* case1 = office.OpenCase("Раздел совместно нажитой квартиры", &law1, &cl1, &srv2);
-    office.OpenCase("Защита обвиняемого в суде первой инстанции", &law3, &cl2, &srv3);
+    LegalCase case1 = office.OpenCase("Раздел совместно нажитой квартиры", law1, cl1, srv2);
+    office.OpenCase("Защита обвиняемого в суде первой инстанции", law3, cl2, srv3);
 
     std::cout << "ЗАДАНИЕ 1\n";
     std::cout << office.GetServicesSummary() << "\n";
@@ -68,7 +68,7 @@ int main()
     std::cout << office.GetAvailableLawyersByServiceInfo("Раздел имущества в суде") << "\n";
 
     std::cout << "ЗАДАНИЕ 4\n";
-    std::cout << office.GetCaseDescriptionInfo(case1->GetCaseNumber()) << "\n";
+    std::cout << office.GetCaseDescriptionInfo(case1.GetCaseNumber()) << "\n";
 
     return 0;
 }

@@ -17,9 +17,9 @@ private:
     static std::map<int, int> caseRefCount;
     int caseNumber;
     std::string description;
-    Lawyer* lawyer;
-    Client* client;
-    Service* service;
+    Lawyer lawyer;
+    Client client;
+    Service service;
 
 public:
     /**
@@ -37,9 +37,9 @@ public:
      */
     LegalCase(const int caseNumber,
         const std::string& description,
-        Lawyer* lawyer,
-        Client* client,
-        Service* service);
+        const Lawyer& lawyer,
+        const Client& client,
+        const Service& service);
 
     /**
      * @brief Деструктор с освобождением номера дела из реестра
@@ -78,14 +78,14 @@ public:
     const std::string& GetDescription() const;
     void SetDescription(const std::string& description);
 
-    Lawyer* GetLawyer() const;
-    void SetLawyer(Lawyer* lawyer);
+    const Lawyer& GetLawyer() const;
+    void SetLawyer(const Lawyer& lawyer);
 
-    Client* GetClient() const;
-    void SetClient(Client* client);
+    const Client& GetClient() const;
+    void SetClient(const Client& client);
 
-    Service* GetService() const;
-    void SetService(Service* service);
+    const Service& GetService() const;
+    void SetService(const Service& service);
 
     /**
      * @brief Проверить, существует ли дело с указанным номером

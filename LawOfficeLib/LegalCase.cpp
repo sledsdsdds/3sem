@@ -6,15 +6,15 @@ std::set<int> LegalCase::existingCaseNumbers;
 std::map<int, int> LegalCase::caseRefCount;
 
 LegalCase::LegalCase()
-    : caseNumber(0), description(""), lawyer(nullptr), client(nullptr), service(nullptr)
+    : caseNumber(0), description(""), lawyer(), client(), service()
 {
 }
 
 LegalCase::LegalCase(const int caseNumber,
     const std::string& description,
-    Lawyer* lawyer,
-    Client* client,
-    Service* service)
+    const Lawyer& lawyer,
+    const Client& client,
+    const Service& service)
     : caseNumber(caseNumber),
     description(description),
     lawyer(lawyer),
@@ -90,14 +90,11 @@ LegalCase& LegalCase::operator=(const LegalCase& other)
 LegalCase::LegalCase(LegalCase&& other) noexcept
     : caseNumber(other.caseNumber),
     description(std::move(other.description)),
-    lawyer(other.lawyer),
-    client(other.client),
-    service(other.service)
+    lawyer(std::move(other.lawyer)),
+    client(std::move(other.client)),
+    service(std::move(other.service))
 {
     other.caseNumber = 0;
-    other.lawyer = nullptr;
-    other.client = nullptr;
-    other.service = nullptr;
 }
 
 LegalCase& LegalCase::operator=(LegalCase&& other) noexcept
@@ -116,14 +113,11 @@ LegalCase& LegalCase::operator=(LegalCase&& other) noexcept
 
         caseNumber = other.caseNumber;
         description = std::move(other.description);
-        lawyer = other.lawyer;
-        client = other.client;
-        service = other.service;
+        lawyer = std::move(other.lawyer);
+        client = std::move(other.client);
+        service = std::move(other.service);
 
         other.caseNumber = 0;
-        other.lawyer = nullptr;
-        other.client = nullptr;
-        other.service = nullptr;
     }
     return *this;
 }
@@ -156,12 +150,12 @@ void LegalCase::SetCaseNumber(const int newCaseNumber)
 
 const std::string& LegalCase::GetDescription() const { return description; }
 void LegalCase::SetDescription(const std::string& desc) { description = desc; }
-Lawyer* LegalCase::GetLawyer() const { return lawyer; }
-void LegalCase::SetLawyer(Lawyer* l) { lawyer = l; }
-Client* LegalCase::GetClient() const { return client; }
-void LegalCase::SetClient(Client* c) { client = c; }
-Service* LegalCase::GetService() const { return service; }
-void LegalCase::SetService(Service* s) { service = s; }
+const Lawyer& LegalCase::GetLawyer() const { return lawyer; }
+void LegalCase::SetLawyer(const Lawyer& l) { lawyer = l; }
+const Client& LegalCase::GetClient() const { return client; }
+void LegalCase::SetClient(const Client& c) { client = c; }
+const Service& LegalCase::GetService() const { return service; }
+void LegalCase::SetService(const Service& s) { service = s; }
 
 bool LegalCase::IsCaseNumberExists(const int number)
 {
@@ -178,17 +172,17 @@ std::string LegalCase::ToString() const
 {
     std::string res = "Дело №" + std::to_string(caseNumber) + ":\n";
     res += "  Содержание: " + description + "\n";
-    res += "  Услуга: " + (service ? service->GetName() : "не указана") + "\n";
-    res += "  Клиент: " + (client ? client->GetFullName() : "не указан") + "\n";
-    res += "  Адвокат: " + (lawyer ? lawyer->GetFullName() + " (" + lawyer->GetSpecialization() + ")" : "не указан");
+    res += "  Услуга: " + (!service.GetName().empty() ? service.GetName() : "не указана") + "\n";
+    res += "  Клиент: " + (!client.GetFullName().empty() ? client.GetFullName() : "не указан") + "\n";
+    res += "  Адвокат: " + (!lawyer.GetFullName().empty() ? lawyer.GetFullName() + " (" + lawyer.GetSpecialization() + ")" : "не указан");
     return res;
 }
 
 std::string LegalCase::GetSummary() const
 {
     std::string res = "Дело №" + std::to_string(caseNumber) + " | " + description;
-    if (client) res += " | Клиент: " + client->GetFullName();
-    if (lawyer) res += " | Адвокат: " + lawyer->GetFullName();
+    if (!client.GetFullName().empty()) res += " | Клиент: " + client.GetFullName();
+    if (!lawyer.GetFullName().empty()) res += " | Адвокат: " + lawyer.GetFullName();
     return res;
 }
 

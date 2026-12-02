@@ -71,83 +71,89 @@ void LawOffice::SetName(const std::string& n) { name = n; }
 const std::string& LawOffice::GetAddress() const { return address; }
 void LawOffice::SetAddress(const std::string& addr) { address = addr; }
 
-void LawOffice::AddService(Service* service)
+void LawOffice::AddService(const Service& service)
 {
-    if (service) services.push_back(service);
+    services.push_back(service);
 }
 
-void LawOffice::AddLawyer(Lawyer* lawyer)
+void LawOffice::AddLawyer(const Lawyer& lawyer)
 {
-    if (lawyer) lawyers.push_back(lawyer);
+    lawyers.push_back(lawyer);
 }
 
-void LawOffice::AddClient(Client* client)
+void LawOffice::AddClient(const Client& client)
 {
-    if (client) clients.push_back(client);
+    clients.push_back(client);
 }
 
-LegalCase* LawOffice::OpenCase(const std::string& description,
-    Lawyer* lawyer,
-    Client* client,
-    Service* service)
+LegalCase LawOffice::OpenCase(const std::string& description,
+    Lawyer& lawyer,
+    const Client& client,
+    const Service& service)
 {
     while (LegalCase::IsCaseNumberExists(nextCaseNumber))
     {
         nextCaseNumber++;
     }
     const int number = nextCaseNumber++;
-    if (lawyer)
+
+    for (auto& l : lawyers)
     {
-        lawyer->SetAvailable(false);
+        if (l == lawyer)
+        {
+            l.SetAvailable(false);
+        }
     }
-    LegalCase* legalCase = new LegalCase(number, description, lawyer, client, service);
+    lawyer.SetAvailable(false);
+
+    LegalCase legalCase(number, description, lawyer, client, service);
     cases.push_back(legalCase);
     return legalCase;
 }
 
-Service* LawOffice::FindServiceByName(const std::string& serviceName) const
+Service LawOffice::FindServiceByName(const std::string& serviceName) const
 {
     for (const auto& s : services)
     {
-        if (s && s->GetName() == serviceName) return s;
+        if (s.GetName() == serviceName) return s;
     }
-    return nullptr;
+    return Service();
 }
 
-LegalCase* LawOffice::FindCaseByNumber(const int caseNumber) const
+LegalCase LawOffice::FindCaseByNumber(const int caseNumber) const
 {
     for (const auto& c : cases)
     {
-        if (c && c->GetCaseNumber() == caseNumber) return c;
+        if (c.GetCaseNumber() == caseNumber) return c;
     }
-    return nullptr;
+    return LegalCase();
 }
 
-std::vector<Client*> LawOffice::FindClientsByService(const std::string& serviceName) const
+std::vector<Client> LawOffice::FindClientsByService(const std::string& serviceName) const
 {
-    std::vector<Client*> result;
+    std::vector<Client> result;
     for (const auto& c : cases)
     {
-        if (c && c->GetService() && c->GetService()->GetName() == serviceName && c->GetClient())
+        if (c.GetService().GetName() == serviceName)
         {
-            if (std::find(result.begin(), result.end(), c->GetClient()) == result.end())
+            if (std::find(result.begin(), result.end(), c.GetClient()) == result.end())
             {
-                result.push_back(c->GetClient());
+                result.push_back(c.GetClient());
             }
         }
     }
     return result;
 }
 
-std::vector<Lawyer*> LawOffice::FindAvailableLawyersByService(const std::string& serviceName) const
+std::vector<Lawyer> LawOffice::FindAvailableLawyersByService(const std::string& serviceName) const
 {
-    std::vector<Lawyer*> result;
-    const Service* targetService = FindServiceByName(serviceName);
-    if (!targetService) return result;
+    std::vector<Lawyer> result;
+    const Service targetService = FindServiceByName(serviceName);
+    if (targetService.GetName().empty()) return result;
 
     for (const auto& l : lawyers)
     {
-        if (l && l->IsAvailable() && l->GetSpecialization() == targetService->GetSpecialization())
+        if (l.IsAvailable() && l.GetSpecialization() == targetService.GetSpecialization())
         {
             result.push_back(l);
         }
@@ -172,7 +178,7 @@ std::string LawOffice::GetServicesSummary() const
     int idx = 1;
     for (const auto& s : services)
     {
-        if (s) res += std::to_string(idx++) + ". " + s->ToString() + "\n";
+        res += std::to_string(idx++) + ". " + s.ToString() + "\n";
     }
     return res;
 }
@@ -190,7 +196,7 @@ std::string LawOffice::GetClientsByServiceInfo(const std::string& serviceName) c
     int idx = 1;
     for (const auto& c : found)
     {
-        res += std::to_string(idx++) + ". " + c->GetSummary() + "\n";
+        res += std::to_string(idx++) + ". " + c.GetSummary() + "\n";
     }
     return res;
 }
@@ -208,7 +214,7 @@ std::string LawOffice::GetAvailableLawyersByServiceInfo(const std::string& servi
     int idx = 1;
     for (const auto& l : found)
     {
-        res += std::to_string(idx++) + ". " + l->GetSummary() + "\n";
+        res += std::to_string(idx++) + ". " + l.GetSummary() + "\n";
     }
     return res;
 }
@@ -216,11 +222,11 @@ std::string LawOffice::GetAvailableLawyersByServiceInfo(const std::string& servi
 std::string LawOffice::GetCaseDescriptionInfo(const int caseNumber) const
 {
     const auto legalCase = FindCaseByNumber(caseNumber);
-    if (!legalCase)
+    if (legalCase.GetCaseNumber() == 0)
     {
         return "Дело №" + std::to_string(caseNumber) + " не найдено.\n";
     }
-    return legalCase->ToString() + "\n";
+    return legalCase.ToString() + "\n";
 }
 
 size_t LawOffice::GetServiceCount() const { return services.size(); }

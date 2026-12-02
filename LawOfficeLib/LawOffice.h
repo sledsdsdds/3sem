@@ -15,10 +15,10 @@ class LawOffice
 private:
     std::string name;
     std::string address;
-    std::vector<Service*> services;
-    std::vector<Lawyer*> lawyers;
-    std::vector<Client*> clients;
-    std::vector<LegalCase*> cases;
+    std::vector<Service> services;
+    std::vector<Lawyer> lawyers;
+    std::vector<Client> clients;
+    std::vector<LegalCase> cases;
     int nextCaseNumber;
 
 public:
@@ -50,9 +50,9 @@ public:
     const std::string& GetAddress() const;
     void SetAddress(const std::string& address);
 
-    void AddService(Service* service);
-    void AddLawyer(Lawyer* lawyer);
-    void AddClient(Client* client);
+    void AddService(const Service& service);
+    void AddLawyer(const Lawyer& lawyer);
+    void AddClient(const Client& client);
 
     /**
      * @brief Завести новое дело в конторе
@@ -62,15 +62,15 @@ public:
      * @param service Оказываемая услуга
      * @return Указатель на созданное дело
      */
-    LegalCase* OpenCase(const std::string& description,
-        Lawyer* lawyer,
-        Client* client,
-        Service* service);
+    LegalCase OpenCase(const std::string& description,
+        Lawyer& lawyer,
+        const Client& client,
+        const Service& service);
 
-    Service* FindServiceByName(const std::string& serviceName) const;
-    LegalCase* FindCaseByNumber(const int caseNumber) const;
-    std::vector<Client*> FindClientsByService(const std::string& serviceName) const;
-    std::vector<Lawyer*> FindAvailableLawyersByService(const std::string& serviceName) const;
+    Service FindServiceByName(const std::string& serviceName) const;
+    LegalCase FindCaseByNumber(const int caseNumber) const;
+    std::vector<Client> FindClientsByService(const std::string& serviceName) const;
+    std::vector<Lawyer> FindAvailableLawyersByService(const std::string& serviceName) const;
 
     /**
      * @brief Задание 1: Получить список предоставляемых услуг и их цену
