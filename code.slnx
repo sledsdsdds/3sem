@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="code/code.vcxproj" Id="fea84787-fbce-4b13-8b15-c5ed34581bc8" />
+  <Project Path="LawOfficeLib/LawOfficeLib.vcxproj" Id="1374fe87-a85d-4d2c-9cc7-08d667798e27" />
+  <Project Path="LawTestss/LawTestss.vcxproj" />
+</Solution>
