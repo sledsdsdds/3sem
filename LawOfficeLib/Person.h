@@ -3,16 +3,35 @@
 #include <string>
 
 /**
- * @brief Абстрактный базовый класс для представления человека
+ * @brief Абстрактный базовый класс Человек
  */
 class Person
 {
 protected:
-    static size_t nextId;       ///< Счётчик для автоматической генерации идентификаторов
-    std::string surname;        ///< Фамилия
-    std::string name;           ///< Имя
-    std::string patronymic;     ///< Отчество
-    std::string id;             ///< Уникальный идентификатор (ключ)
+    /**
+     * @brief Статический счетчик для генерации уникальных идентификаторов
+     */
+    static size_t nextId;
+
+    /**
+     * @brief Фамилия человека
+     */
+    std::string surname;
+
+    /**
+     * @brief Имя человека
+     */
+    std::string name;
+
+    /**
+     * @brief Отчество человека
+     */
+    std::string patronymic;
+
+    /**
+     * @brief Уникальный идентификатор (ключ)
+     */
+    std::string id;
 
 public:
     /**
@@ -116,25 +135,25 @@ public:
     std::string GetFullName() const;
 
     /**
-     * @brief Получить текущее значение счётчика идентификаторов
-     * @return Значение счётчика nextId
+     * @brief Получить текущее значение счетчика идентификаторов
+     * @return Значение счетчика nextId
      */
     static size_t GetNextId();
 
     /**
-     * @brief Сбросить счётчик автоматической генерации идентификаторов
-     * @param start Начальное значение счётчика (по умолчанию 0)
+     * @brief Сбросить счетчик автоматической генерации идентификаторов
+     * @param start Начальное значение счетчика (по умолчанию 0)
      */
     static void ResetNextId(const size_t start = 0);
 
     /**
-     * @brief Чисто виртуальный метод строкового представления объекта
-     * @return Строка с информацией о человеке
+     * @brief Получить полную информацию о человеке
+     * @return Строка с подробной информацией
      */
     virtual std::string ToString() const = 0;
 
     /**
-     * @brief Чисто виртуальный метод получения сводной информации
+     * @brief Получить сводную информацию о человеке
      * @return Строка со сводкой
      */
     virtual std::string GetSummary() const = 0;

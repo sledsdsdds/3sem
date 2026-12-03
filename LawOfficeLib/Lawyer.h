@@ -3,12 +3,19 @@
 #include "Person.h"
 
 /**
- * @brief Класс для представления адвоката конторы
+ * @brief Класс Адвокат, наследуемый от Person
  */
 class Lawyer : public Person
 {
 private:
+    /**
+     * @brief Специализация адвоката
+     */
     std::string specialization;
+
+    /**
+     * @brief Статус доступности адвоката (true — свободен, false — занят)
+     */
     bool isAvailable;
 
 public:
@@ -86,13 +93,13 @@ public:
     void SetAvailable(const bool available);
 
     /**
-     * @brief Полная строковая информация об адвокате
+     * @brief Получить полную информацию об адвокате
      * @return Строка с подробной информацией
      */
     std::string ToString() const override;
 
     /**
-     * @brief Сводная информация об адвокате
+     * @brief Получить сводную информацию об адвокате
      * @return Строка со сводкой для отчетов
      */
     std::string GetSummary() const override;

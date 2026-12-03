@@ -3,11 +3,14 @@
 #include "Person.h"
 
 /**
- * @brief Класс для представления клиента адвокатской конторы
+ * @brief Класс Клиент, наследуемый от Person
  */
 class Client : public Person
 {
 private:
+    /**
+     * @brief Контактный телефон клиента
+     */
     std::string phone;
 
 public:
@@ -72,13 +75,13 @@ public:
     void SetPhone(const std::string& phone);
 
     /**
-     * @brief Полная строковая информация о клиенте
+     * @brief Получить полную информацию о клиенте
      * @return Строка с подробной информацией
      */
     std::string ToString() const override;
 
     /**
-     * @brief Сводная информация о клиенте
+     * @brief Получить сводную информацию о клиенте
      * @return Строка со сводкой для отчетов
      */
     std::string GetSummary() const override;

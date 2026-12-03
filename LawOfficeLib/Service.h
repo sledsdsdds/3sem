@@ -3,15 +3,34 @@
 #include <string>
 
 /**
- * @brief Класс для представления юридической услуги
+ * @brief Класс Юридическая услуга
  */
 class Service
 {
 private:
+    /**
+     * @brief Название услуги
+     */
     std::string name;
+
+    /**
+     * @brief Вид услуги (консультация, ведение дела в суде)
+     */
     std::string serviceType;
+
+    /**
+     * @brief Категория дела (гражданские, уголовные)
+     */
     std::string caseCategory;
+
+    /**
+     * @brief Требуемая специализация адвоката
+     */
     std::string specialization;
+
+    /**
+     * @brief Стоимость услуги в рублях
+     */
     double price;
 
 public:
@@ -63,23 +82,68 @@ public:
      */
     Service& operator=(Service&& other) noexcept;
 
+    /**
+     * @brief Получить название услуги
+     * @return Константная ссылка на название услуги
+     */
     const std::string& GetName() const;
+
+    /**
+     * @brief Установить название услуги
+     * @param name Новое название услуги
+     */
     void SetName(const std::string& name);
 
+    /**
+     * @brief Получить вид услуги
+     * @return Константная ссылка на вид услуги
+     */
     const std::string& GetServiceType() const;
+
+    /**
+     * @brief Установить вид услуги
+     * @param serviceType Новый вид услуги
+     */
     void SetServiceType(const std::string& serviceType);
 
+    /**
+     * @brief Получить категорию дела
+     * @return Константная ссылка на категорию дела
+     */
     const std::string& GetCaseCategory() const;
+
+    /**
+     * @brief Установить категорию дела
+     * @param caseCategory Новая категория дела
+     */
     void SetCaseCategory(const std::string& caseCategory);
 
+    /**
+     * @brief Получить требуемую специализацию адвоката
+     * @return Константная ссылка на специализацию
+     */
     const std::string& GetSpecialization() const;
+
+    /**
+     * @brief Установить требуемую специализацию адвоката
+     * @param specialization Новая специализация
+     */
     void SetSpecialization(const std::string& specialization);
 
+    /**
+     * @brief Получить стоимость услуги
+     * @return Стоимость услуги в рублях
+     */
     double GetPrice() const;
+
+    /**
+     * @brief Установить стоимость услуги
+     * @param price Новая стоимость услуги
+     */
     void SetPrice(const double price);
 
     /**
-     * @brief Строковое представление услуги
+     * @brief Получить строковое представление услуги
      * @return Строка с подробным описанием услуги и цены
      */
     std::string ToString() const;
